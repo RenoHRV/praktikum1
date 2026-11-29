@@ -100,6 +100,9 @@ const std::vector<double>& Layer::getDBias() const {
     }
 }
     void Layer::backwardPropagation(const std::vector<double>& dActivationOutput, const std::vector<double>& previousLayerOutput) {
+    if (activationFunction == nullptr) {
+        throw std::logic_error("Layer has no activation function");
+    }
     //declare vector dPreActivation
     std::vector<double> dPreActivation;
     dPreActivation.assign(layerOutputSize, 0.0);
