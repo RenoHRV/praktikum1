@@ -86,6 +86,9 @@ const std::vector<double>& Layer::getDBias() const {
     return dBias;
 }
     void Layer::forwardPropagation(const std::vector<double>& previousLayerOutput) {
+    if (activationFunction == nullptr) {
+        throw std::logic_error("Layer has no activation function");
+    }
     preActivationOutput.assign(layerOutputSize, 0.0);
     activationOutput.assign(layerOutputSize, 0.0);
     for (int i = 0; i < layerOutputSize; ++i) {
